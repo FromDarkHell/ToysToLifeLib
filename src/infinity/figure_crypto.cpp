@@ -28,14 +28,30 @@ void FigureCrypto::deriveKey(const uint8_t uid[UID_SIZE], uint8_t outKey[KEY_SIZ
     }
 }
 
-void FigureCrypto::buildPlaintextBlock(uint32_t figureId, uint8_t outBlock[BLOCK_SIZE]) {
+void FigureCrypto::buildPlaintextBlock(uint32_t figureId,
+                                       uint8_t series,
+                                       uint8_t outBlock[BLOCK_SIZE]) {
     static const uint8_t BLANK_TEMPLATE[12] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                                0x00, 0x00, 0x00, 0x01, 0xD1, 0x1F};
+                                                0x00, 0x00, 0x00, 0x00, 0xD1, 0x1F};
+
+    // Manufacture date (YY/MM/DD) is the release date of the figure's series, matching RPCS3's
+    // figure_creator_dialog::create_blank_figure.
+    // https://github.com/RPCS3/rpcs3/blob/master/rpcs3/rpcs3qt/infinity_dialog.cpp
+    static const uint8_t SERIES_DATES[3][3] = {
+        {0x0D, 0x08, 0x12},  // 1.0: 2013-08-18
+        {0x0E, 0x09, 0x12},  // 2.0: 2014-09-18
+        {0x0F, 0x08, 0x1C},  // 3.0: 2015-08-28
+    };
 
     memcpy(outBlock, BLANK_TEMPLATE, sizeof(BLANK_TEMPLATE));
     outBlock[1] = (uint8_t)((figureId >> 16) & 0xFF);
     outBlock[2] = (uint8_t)((figureId >> 8) & 0xFF);
     outBlock[3] = (uint8_t)(figureId & 0xFF);
+
+    if (series >= 1 && series <= 3) {
+        memcpy(&outBlock[4], SERIES_DATES[series - 1], 3);
+    }
+    outBlock[9] = series;
 
     const uint32_t checksum = crc32(outBlock, 12);
     for (int i = 3; i >= 0; i--) {

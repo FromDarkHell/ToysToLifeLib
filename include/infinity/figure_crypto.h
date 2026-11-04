@@ -29,9 +29,14 @@ namespace DisneyInfinity
 
         /**
          * @brief Builds the plaintext character-ID block for a given figure ID:
-         * `[0x00][3-byte big-endian figureId][0x00 x5][0x01][0xD1][0x1F][4-byte big-endian CRC32 of bytes 0-11]`.
+         * `[0x00][3-byte big-endian figureId][3-byte YY/MM/DD date][0x00 x2][series][0xD1][0x1F][4-byte big-endian CRC32 of bytes 0-11]`.
+         *
+         * @param figureId The figure's numeric ID
+         * @param series The game version the figure was released for (1, 2 or 3). Any other
+         * value leaves the date bytes zeroed.
+         * @param outBlock A 16-byte output buffer
          */
-        static void buildPlaintextBlock(uint32_t figureId, uint8_t outBlock[BLOCK_SIZE]);
+        static void buildPlaintextBlock(uint32_t figureId, uint8_t series, uint8_t outBlock[BLOCK_SIZE]);
 
         /**
          * @brief Encrypts a plaintext character-ID block
