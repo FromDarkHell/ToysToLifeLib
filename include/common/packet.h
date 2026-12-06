@@ -25,7 +25,7 @@ namespace Common
 
     /**
      * @brief BasePacket holds the raw byte buffer along with the length/checksum/hex-dump helpers
-     * that are identical across the protocols sharing this namespace. Each protocol's
+     * that are identical across most of the protocols. Each protocol's
      * CommandPacket/ResponsePacket/EventPacket wraps this with its own type-byte constant.
      */
     struct BasePacket

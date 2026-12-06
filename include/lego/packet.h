@@ -4,7 +4,6 @@
 #include "crypto/tea.h"
 #include "lego/constants.h"
 #include "util/reader.h"
-#include <cstdio>
 
 namespace LEGODimensions
 {

@@ -2,6 +2,7 @@
 
 #include "demos/dimensions_demo.h"
 #include "demos/infinity_demo.h"
+#include "demos/skylanders_demo.h"
 
 struct Demo
 {
@@ -12,6 +13,7 @@ struct Demo
 static const Demo DEMOS[] = {
     {"LEGO Dimensions", runDimensionsDemo},
     {"Disney Infinity", runInfinityDemo},
+    {"Skylanders", runSkylandersDemo},
 };
 static constexpr size_t DEMO_COUNT = sizeof(DEMOS) / sizeof(DEMOS[0]);
 
